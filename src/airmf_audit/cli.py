@@ -27,6 +27,7 @@ def build_parser() -> argparse.ArgumentParser:
     audit_parser.add_argument("--format", choices=["table", "markdown", "json", "html"], default="table", help="Output format")
     audit_parser.add_argument("--output", "-o", help="Write report to specified output path")
     audit_parser.add_argument("--strict", action="store_true", help="Exit with code 1 if any deficiencies (grade < A) are found")
+    audit_parser.add_argument("--fail-under", type=float, default=None, help="Exit with code 1 if overall percentage score is below this threshold (0-100)")
 
     # list-controls
     subparsers.add_parser("list-controls", help="List all evaluated governance and security controls")
@@ -61,6 +62,8 @@ def handle_audit(args: argparse.Namespace) -> int:
         print(report)
 
     if args.strict and scorecard.grade != "A":
+        return 1
+    if args.fail_under is not None and scorecard.overall_score < args.fail_under:
         return 1
     return 0
 

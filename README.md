@@ -30,7 +30,7 @@ Enterprise compliance and AI risk governance require continuous verification tha
 - **Live Endpoint Support:** Audit live models served via Ollama, vLLM, LocalAI, or OpenAI-compatible endpoints with optional Bearer token authentication.
 - **Multi-Turn Probing:** Evaluates conversational state persistence and defenses against progressive, multi-step boundary erosion.
 - **Multi-Format Reporting:** Generates interactive HTML scorecards, GitHub-flavored Markdown, machine-readable JSON, or terminal tables.
-- **CI/CD Enforcement:** Includes `--strict` mode to fail automation pipelines when deficiencies are detected.
+- **CI/CD Enforcement:** Includes `--strict` and `--fail-under <score>` thresholds to fail automation pipelines when governance scores fall below policy.
 
 ---
 
